@@ -2,11 +2,10 @@ package ollamalab;
 
 import ollamalab.model.Message;
 import ollamalab.model.Model;
-import ollamalab.model.ModelResponse;
+import ollamalab.model.LLMResponse;
 import ollamalab.model.Prompt;
 
 import java.io.IOException;
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Scanner;
 import java.net.http.HttpClient;
@@ -73,9 +72,9 @@ public class App {
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            ModelResponse modelResponse = objectMapper.readValue(response.body(), ModelResponse.class);
+            LLMResponse LLMResponse = objectMapper.readValue(response.body(), LLMResponse.class);
 
-            System.out.println(modelResponse.getChoices().getFirst().getMessage().getContent());
+            System.out.println(LLMResponse.getChoices().getFirst().getMessage().getContent());
         } catch (Exception e) {
             System.err.println("Error sending request: " + e.getMessage());
             e.printStackTrace();

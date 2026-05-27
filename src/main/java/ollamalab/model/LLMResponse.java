@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class ModelResponse {
+public class LLMResponse {
     private String id;
     private String object;
     private long created;
@@ -16,10 +16,10 @@ public class ModelResponse {
     private List<Choice> choices;
     private Usage usage;
 
-    public ModelResponse() {
+    public LLMResponse() {
     }
 
-    public ModelResponse(
+    public LLMResponse(
             String id,
             String object,
             long created,
